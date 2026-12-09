@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#121216">
+  <title>Frapper Gaquer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FRAPPER<span>GAQUER</span></h1>
+    <p class="tag">Upload a face. Hold to wind up. Let go to punch.</p>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div id="dropzone" class="dropzone" hidden>
+        <div class="dz-inner">
+          <div class="big">👊</div>
+          <h2 class="desk">Drop a photo of a face here</h2>
+          <p class="desk">or paste one, or</p>
+          <h2 class="touch">Pick a photo of a face</h2>
+          <p class="touch">from your library, or snap one with the camera</p>
+          <div class="dz-buttons">
+            <label class="btn primary">Choose photo<input type="file" id="file" accept="image/*" hidden></label>
+            <button class="btn" id="dummyBtn" type="button">Use the test dummy</button>
+          </div>
+          <p class="small">Your photo stays in your browser. Nothing is uploaded anywhere.</p>
+        </div>
+      </div>
+
+      <div id="canvasWrap" hidden>
+        <canvas id="game"></canvas>
+        <div id="markers"></div>
+        <div id="fist">👊</div>
+        <div id="calibBar" hidden>
+          <span>Drag the markers onto both <b>eyes</b> and the <b>mouth</b> (between the lips).</span>
+          <label class="chk" title="Leave unticked for a closed mouth: a fake mouth with teeth appears as the damage builds"><input type="checkbox" id="teethChk"> Teeth showing</label>
+          <button class="btn primary" id="fightBtn" type="button">FIGHT!</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="hud" hidden>
+      <div class="panel">
+        <div class="row"><span>Damage</span><span id="dmgPct">0%</span></div>
+        <div class="bar"><div id="dmgFill"></div></div>
+        <div id="dmgLabel" class="stage-label">Pristine</div>
+      </div>
+      <div class="panel">
+        <div class="row"><span>Power</span><span id="powLabel">—</span></div>
+        <div class="bar power"><div id="powFill"></div></div>
+        <p class="hint">Hold your mouse or finger on the face to wind up, release to land it. Longer hold = harder punch.</p>
+      </div>
+      <div class="panel stats">
+        <div>Punches<b id="punchCount">0</b></div>
+        <div>Hardest<b id="bestHit">0%</b></div>
+      </div>
+      <div class="panel buttons">
+        <button class="btn" id="adjustBtn" type="button">Adjust face points</button>
+        <button class="btn" id="healBtn" type="button">Heal</button>
+        <button class="btn" id="saveBtn" type="button">Save image</button>
+        <button class="btn" id="muteBtn" type="button">Sound: on</button>
+        <button class="btn" id="newBtn" type="button">Upload photo</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
